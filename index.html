@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smartflow — Software de gestión para comercios en Panamá</title>
+  <meta name="description" content="Smartflow desarrolla Smart-Stock (retail, supermercados y farmacias) y Komanda (restaurantes): punto de venta, inventario y facturación electrónica DGI para Panamá." />
+  <meta property="og:title" content="Smartflow — Software que mueve tu negocio" />
+  <meta property="og:description" content="Smart-Stock y Komanda: punto de venta, inventario y facturación electrónica para comercios en Panamá." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smartflow.software/" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="canonical" href="https://smartflow.software/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f6f3ec;
+      --ink: #0e1b2e;
+      --ink-soft: #4b5870;
+      --line: rgba(14,27,46,.12);
+      --navy: #0b1326;
+      --navy-2: #141c2e;
+      --blue: #0b3d6e;
+      --mint: #34d399;
+      --accent: #ff6a3d;
+      --r: 20px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .brand { font-family: 'Bricolage Grotesque', 'Manrope', sans-serif; letter-spacing: -.02em; line-height: 1.08; }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(246,243,236,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 24px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand i { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); display: inline-block; position: relative; }
+    .brand i::after { content: ''; position: absolute; inset: 6px 6px 6px 6px; border-radius: 50% 50% 50% 0; background: var(--mint); transform: rotate(-45deg); }
+    nav ul { display: flex; gap: 30px; list-style: none; }
+    nav a.l { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+    nav a.l:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font: 700 14px 'Manrope', sans-serif; text-decoration: none; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: #fff; transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14,27,46,.25); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn.ghost:hover { box-shadow: none; background: var(--ink); color: #fff; }
+
+    /* HERO */
+    .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--accent); }
+    h1 { font-size: clamp(42px, 7.2vw, 88px); font-weight: 800; max-width: 14ch; }
+    h1 em { font-style: normal; background: linear-gradient(transparent 62%, rgba(52,211,153,.55) 62%); }
+    .lead { font-size: clamp(17px, 2vw, 21px); color: var(--ink-soft); max-width: 56ch; margin: 28px 0 38px; }
+    .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .orb { position: absolute; right: -120px; top: 40px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(52,211,153,.45), rgba(11,61,110,.18) 60%, transparent 70%); filter: blur(10px); z-index: -1; }
+    .facts { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .facts b { display: block; font: 800 34px 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+    .facts span { font-size: 14px; color: var(--ink-soft); }
+
+    /* PRODUCTS */
+    section { padding: 88px 0; }
+    .tag { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    h2 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 800; max-width: 18ch; }
+    .sub { color: var(--ink-soft); max-width: 58ch; margin-top: 18px; font-size: 18px; }
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 52px; }
+    .card { border-radius: var(--r); padding: 40px; display: flex; flex-direction: column; min-height: 520px; position: relative; overflow: hidden; }
+    .card.ss { background: #fff; border: 1px solid var(--line); }
+    .card.km { background: var(--navy); color: #dae2fd; }
+    .card img { height: 56px; width: auto; align-self: flex-start; margin-bottom: 30px; }
+    .card.ss img { height: 62px; }
+    .card h3 { font-size: 30px; margin-bottom: 12px; }
+    .card p { color: var(--ink-soft); }
+    .card.km p { color: #9aa8c4; }
+    .card ul { list-style: none; margin: 26px 0 34px; display: grid; gap: 12px; }
+    .card li { display: flex; gap: 12px; font-weight: 500; font-size: 15px; }
+    .card li::before { content: ''; flex: 0 0 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat; }
+    .card .for { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .chip { font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px; background: rgba(11,61,110,.08); color: var(--blue); }
+    .km .chip { background: rgba(52,211,153,.14); color: var(--mint); }
+    .card .btn { align-self: flex-start; }
+    .km .btn { background: var(--mint); color: #012; }
+
+    /* PILLARS */
+    .pillars { background: var(--ink); color: #e9eefb; border-radius: 32px; margin: 0 16px; }
+    .pillars h2 { color: #fff; }
+    .pillars .sub { color: #9fb0cc; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.1); border-radius: var(--r); overflow: hidden; margin-top: 52px; }
+    .pill { background: var(--ink); padding: 34px 30px; }
+    .pill .n { font: 800 14px 'Bricolage Grotesque', sans-serif; color: var(--accent); letter-spacing: .1em; }
+    .pill h3 { font-size: 22px; margin: 14px 0 10px; color: #fff; }
+    .pill p { color: #9fb0cc; font-size: 15px; }
+
+    /* ABOUT / CONTACT */
+    .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+    .about p { color: var(--ink-soft); font-size: 17px; margin-top: 18px; }
+    .contact { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 36px; }
+    .contact h3 { font-size: 26px; margin-bottom: 8px; }
+    .contact p { margin: 0 0 22px; font-size: 15px; }
+    .contact .btn { width: 100%; justify-content: center; margin-bottom: 12px; }
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { text-decoration: none; margin-left: 20px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+      .products, .grid, .about { grid-template-columns: 1fr; }
+      .about { gap: 36px; }
+      .card { padding: 30px; min-height: 0; }
+      .hero { padding-top: 56px; }
+      section { padding: 64px 0; }
+      .orb { width: 320px; height: 320px; right: -140px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero .wrap > * { animation: up .7s both; }
+      .hero .wrap > *:nth-child(2) { animation-delay: .08s; }
+      .hero .wrap > *:nth-child(3) { animation-delay: .16s; }
+      .hero .wrap > *:nth-child(4) { animation-delay: .24s; }
+      .hero .wrap > *:nth-child(5) { animation-delay: .32s; }
+      @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/"><i></i>Smartflow</a>
+      <nav>
+        <ul>
+          <li><a class="l" href="#productos">Productos</a></li>
+          <li><a class="l" href="#por-que">Por qué Smartflow</a></li>
+          <li><a class="l" href="#nosotros">Nosotros</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#contacto">Hablemos</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="eyebrow">Software para comercios en Panamá</div>
+        <h1>Tecnología que mueve tu <em>negocio</em>.</h1>
+        <p class="lead">Smartflow desarrolla las plataformas que usan supermercados, farmacias, tiendas y restaurantes para vender, controlar su inventario y facturar electrónicamente sin dolores de cabeza.</p>
+        <div class="cta">
+          <a class="btn" href="#productos">Conoce nuestros productos</a>
+          <a class="btn ghost" href="#contacto">Solicitar una demo</a>
+        </div>
+        <div class="facts">
+          <div><b>2</b><span>productos, una misma plataforma</span></div>
+          <div><b>FEL</b><span>facturación electrónica DGI integrada</span></div>
+          <div><b>Web · Windows · Android</b><span>funciona en todos tus equipos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="productos">
+      <div class="wrap">
+        <div class="tag">Nuestros productos</div>
+        <h2>Una solución para cada tipo de negocio.</h2>
+        <p class="sub">Dos productos construidos sobre la misma base: ventas rápidas, inventario confiable y cumplimiento fiscal.</p>
+
+        <div class="products">
+          <article class="card ss">
+            <img src="/img/smartstock.png" alt="Smart-Stock" />
+            <h3>Para retail, supermercados y farmacias</h3>
+            <p>Control total de tu mercancía y de tu caja, desde un solo lugar.</p>
+            <ul>
+              <li>Punto de venta ágil con lector de código de barras</li>
+              <li>Inventario por sucursal, lotes, vencimientos y merma</li>
+              <li>Facturación electrónica DGI y notas de crédito</li>
+              <li>Cajas por cajero, reporte Z y ventas a crédito</li>
+            </ul>
+            <div class="for"><span class="chip">Supermercados</span><span class="chip">Farmacias</span><span class="chip">Tiendas</span></div>
+            <a class="btn" href="https://system.smart-stock.app" rel="noopener">Ir a Smart-Stock →</a>
+          </article>
+
+          <article class="card km">
+            <img src="/img/komanda.png" alt="Komanda" />
+            <h3>Para restaurantes y cafeterías</h3>
+            <p>Menos filas, más ventas: del pedido en mesa a la cocina, sin papel.</p>
+            <ul>
+              <li>Comandas, plano de mesas y pantalla de cocina (KDS)</li>
+              <li>Menú digital y auto-pedido por QR</li>
+              <li>Reservas, caja y facturación electrónica</li>
+              <li>Cocina que sigue trabajando aunque se caiga el internet</li>
+            </ul>
+            <div class="for"><span class="chip">Restaurantes</span><span class="chip">Cafeterías</span><span class="chip">Bares</span></div>
+            <a class="btn" href="https://mikomanda.com" rel="noopener">Ir a Komanda →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars" id="por-que">
+      <div class="wrap">
+        <div class="tag">Por qué Smartflow</div>
+        <h2>Hecho para la realidad del comercio panameño.</h2>
+        <p class="sub">No adaptamos un software extranjero: lo construimos pensando en la DGI, en tus cajeros y en tu día a día.</p>
+        <div class="grid">
+          <div class="pill"><div class="n">01</div><h3>Facturación electrónica</h3><p>Integración con proveedor autorizado por la DGI: facturas con QR y CUFE emitidas al momento de cada venta.</p></div>
+          <div class="pill"><div class="n">02</div><h3>Multi-sucursal</h3><p>Inventario, precios y reportes por sucursal con permisos por rol. Tu equipo ve solo lo que le corresponde.</p></div>
+          <div class="pill"><div class="n">03</div><h3>En todos tus dispositivos</h3><p>Web, aplicación de Windows para el mostrador y Android para tablets y celulares, con la misma información.</p></div>
+          <div class="pill"><div class="n">04</div><h3>Tus datos, aparte</h3><p>Cada negocio tiene su propia base de datos aislada, con respaldos diarios y acceso por dominio propio.</p></div>
+          <div class="pill"><div class="n">05</div><h3>Reportes que se entienden</h3><p>Ventas, márgenes, productos que más rotan y cierres de caja listos para tu contador.</p></div>
+          <div class="pill"><div class="n">06</div><h3>Soporte cercano</h3><p>Te acompañamos en la implementación y en cada actualización de la plataforma.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="wrap about">
+        <div>
+          <div class="tag">Nosotros</div>
+          <h2>La empresa detrás de Smart-Stock y Komanda.</h2>
+          <p>Smartflow es una empresa de software enfocada en digitalizar el comercio: que cada negocio sepa qué tiene en inventario, cuánto vende y cuánto gana de verdad.</p>
+          <p>Hoy mantenemos dos productos, uno para comercios con mercancía y otro para restaurantes, que comparten la misma ingeniería, el mismo estándar de seguridad y el mismo compromiso: que tu negocio siga funcionando todos los días.</p>
+        </div>
+        <div class="contact" id="contacto">
+          <h3>Hablemos de tu negocio</h3>
+          <p>Cuéntanos qué vendes y te mostramos cómo quedaría en nuestra plataforma.</p>
+          <a class="btn" href="mailto:hola@smartflow.software?subject=Quiero%20una%20demo">Escribir a hola@smartflow.software</a>
+          <a class="btn ghost" href="https://system.smart-stock.app" rel="noopener">Ya soy cliente de Smart-Stock</a>
+          <a class="btn ghost" href="https://mikomanda.com" rel="noopener">Ya soy cliente de Komanda</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y">2026</span> Smartflow. Todos los derechos reservados.</span>
+      <span><a href="https://system.smart-stock.app">Smart-Stock</a><a href="https://mikomanda.com">Komanda</a><a href="mailto:hola@smartflow.software">Contacto</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
